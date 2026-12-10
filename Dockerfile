@@ -1,24 +1,20 @@
-FROM robsontenorio/laravel
+FROM robsontenorio/laravel:1.1
 
-
-COPY --chown=appuser:appuser . .
+COPY --chown=www-data:www-data . .
 
 USER root
 RUN mkdir -p storage/framework/cache/data \
     storage/framework/sessions \
     storage/framework/views \
     storage/logs \
-    bootstrap/cache
+    bootstrap/cache \
+ && chmod -R 775 storage bootstrap/cache \
+ && chown -R www-data:www-data storage bootstrap/cache
 
-RUN chmod -R 775 storage bootstrap/cache
-RUN chown -R appuser:appuser storage bootstrap/cache
-
-USER appuser
+USER www-data
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 RUN yarn install --prod && yarn build
 
-RUN chmod a+x .docker/deploy.sh
-
-CMD ["/bin/sh", "-c", ".docker/deploy.sh && /usr/local/bin/start"]
+# A imagem base executa .docker/deploy.sh na inicialização quando RUN_DEPLOY=true

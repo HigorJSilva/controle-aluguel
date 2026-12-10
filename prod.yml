@@ -4,10 +4,10 @@ services:
       context: .
       dockerfile: Dockerfile
     environment:
-      - CONTAINER_ROLE=ALL
+      - RUN_DEPLOY=true
     volumes:
-      - ./storage:/var/www/app/storage
-      - ./public/storage:/var/www/app/public/storage
+      - ./storage:/var/www/html/storage
+      - ./public/storage:/var/www/html/public/storage
     networks:
       - cnetwork
     # ports:

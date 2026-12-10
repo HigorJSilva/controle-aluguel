@@ -20,12 +20,5 @@ jobs:
             cd ~/controle_aluguel/controle-aluguel
             git pull origin main
 
-            docker compose -f prod.yml build app
+            docker compose -f prod.yml build --pull app
             docker compose -f prod.yml up -d app
-
-            docker compose -f prod.yml exec -T app php artisan optimize
-            docker compose -f prod.yml exec -T app php artisan migrate --force
-            docker compose -f prod.yml exec -T app php artisan config:cache
-            docker compose -f prod.yml exec -T app php artisan event:cache
-            docker compose -f prod.yml exec -T app php artisan route:cache
-            docker compose -f prod.yml exec -T app php artisan view:cache
