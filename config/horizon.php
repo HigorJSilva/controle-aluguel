@@ -197,10 +197,16 @@ return [
         ],
     ],
 
+    /*
+    | E-mails autorizados a acessar o painel /horizon em produção
+    | (separados por vírgula em HORIZON_ALLOWED_EMAILS).
+    */
+    'allowed_emails' => array_filter(array_map('trim', explode(',', (string) env('HORIZON_ALLOWED_EMAILS', '')))),
+
     'environments' => [
         'production' => [
             'supervisor-1' => [
-                'maxProcesses' => 10,
+                'maxProcesses' => 2,
                 'balanceMaxShift' => 1,
                 'balanceCooldown' => 3,
                 'queue' => ['default'],
